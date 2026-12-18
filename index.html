@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimplesAssim · Croché e tricô feitos à mão</title>
+<meta name="claude:search" content="Demonstração de loja online de um atelier de croché e tricô feito à mão. Mostra peças com preço, filtros por categoria, janela de produto com versão e tamanho, carrinho com envio e encomenda por WhatsApp, além de aulas, horários e workshops. Paleta rosa velho, bege e cinza claro, com fotografias das peças.">
+<meta name="description" content="Peças de croché e tricô feitas à mão no Porto. Loja, manuais, aulas e workshops.">
+<link rel="icon" href="img/logo-crop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#B98585;        /* rosa velho */
+  --rosa-escuro:#9A6767;
+  --rosa-claro:#EAD7D5;
+  --bege:#F4ECE2;
+  --bege-forte:#E6D8C6;
+  --cinza:#EEEDEB;        /* cinza claro */
+  --cinza-linha:#DCD9D6;
+  --texto:#3D3634;
+  --suave:#7A706C;
+  --branco:#FFFDFB;
+  --raio:14px;
+  --serif:"Fraunces", Georgia, serif;
+  --sans:"Karla", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{overflow-x:clip;font-family:var(--sans);color:var(--texto);background:var(--branco);font-size:16px;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+h2{font-size:clamp(28px,4vw,40px)}
+.sec{padding:72px 0}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--rosa-escuro);font-weight:700;margin-bottom:8px}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:background .15s,color .15s,border-color .15s}
+.btn-rosa{background:var(--rosa);color:#fff}
+.btn-rosa:hover{background:var(--rosa-escuro)}
+.btn-linha{border:1.5px solid var(--texto);color:var(--texto)}
+.btn-linha:hover{background:var(--texto);color:#fff}
+.btn-sm{padding:9px 16px;font-size:14px}
+
+/* topo */
+.aviso{background:var(--rosa);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+.aviso a{text-decoration:underline;font-weight:600}
+header{position:sticky;top:0;z-index:40;background:rgba(255,253,251,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--cinza-linha)}
+.nav{display:flex;align-items:center;gap:28px;height:72px}
+.logo img{height:50px;width:auto}
+.menu{display:flex;gap:26px;margin-left:auto;font-weight:500}
+.menu a:hover{color:var(--rosa-escuro)}
+.carrinho-btn{position:relative;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--cinza);font-weight:600}
+.carrinho-btn:hover{background:var(--rosa-claro)}
+.contador{min-width:20px;height:20px;border-radius:10px;background:var(--rosa);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px}
+.burger{display:none}
+
+/* hero */
+.hero{background:var(--bege)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:6px 0 16px}
+.hero p{font-size:18px;color:var(--suave);max-width:440px}
+.hero-btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-img{border-radius:24px;overflow:hidden;aspect-ratio:4/5;max-height:560px;justify-self:end;width:100%;max-width:440px}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.selos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:-1px;background:var(--cinza);}
+.selos div{padding:18px 12px;text-align:center;font-size:14px;font-weight:600}
+.selos span{color:var(--rosa);margin-right:6px}
+
+/* loja */
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.filtro{padding:9px 16px;border-radius:999px;background:var(--cinza);font-size:14px;font-weight:600}
+.filtro:hover{background:var(--rosa-claro)}
+.filtro.on{background:var(--texto);color:#fff}
+.grelha{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.card{display:flex;flex-direction:column}
+.card-img{position:relative;aspect-ratio:3/4;border-radius:var(--raio);overflow:hidden;background:var(--cinza);cursor:pointer}
+.card-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .25s}
+.card-img img.alt{opacity:0}
+.card-img.contain{background:var(--bege)}
+.card-img.contain img:not(.alt){object-fit:contain;padding:10px}
+.card-img:hover img.alt{opacity:1}
+.etiqueta{position:absolute;top:10px;left:10px;z-index:2;background:var(--branco);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.etiqueta.disp{background:var(--rosa);color:#fff}
+.card-info{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:12px}
+.card h3{font-size:19px}
+.preco{font-weight:700;white-space:nowrap}
+.card small{color:var(--suave);font-size:13px}
+.card .btn{margin-top:10px;width:100%}
+
+/* manuais */
+.manuais{background:var(--rosa-claro)}
+.manuais .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.manuais img{border-radius:20px;width:100%;aspect-ratio:1;object-fit:cover}
+.manuais ul{list-style:none;margin:20px 0 24px;display:grid;gap:8px}
+.manuais li::before{content:"✿ ";color:var(--rosa-escuro)}
+.preco-grande{font-family:var(--serif);font-size:44px}
+.riscado{color:var(--suave);text-decoration:line-through;margin-left:8px;font-size:18px}
+.botoes{display:flex;gap:10px;flex-wrap:wrap}
+
+/* aulas */
+.aulas{background:var(--cinza)}
+.planos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plano{background:var(--branco);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column}
+.plano img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.plano-corpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.plano h3{font-size:22px}
+.plano .val{font-weight:700;font-size:18px;color:var(--rosa-escuro)}
+.plano .quando{color:var(--suave);font-size:14px;flex:1}
+.plano .btn{margin-top:10px;align-self:flex-start}
+.horarios{margin-top:40px;background:var(--branco);border-radius:var(--raio);padding:24px}
+.horarios h3{font-size:22px;margin-bottom:14px}
+.linhas{display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.linha{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--cinza-linha);font-size:15px}
+.vaga{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bege);white-space:nowrap}
+.vaga.ultima{background:var(--rosa);color:#fff}
+.vaga.esgot{background:var(--cinza);color:var(--suave);text-decoration:line-through}
+
+/* workshops / serviços */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bloco{border-radius:20px;overflow:hidden;background:var(--bege);display:grid;grid-template-columns:1fr 1fr}
+.bloco img{width:100%;height:100%;object-fit:cover;min-height:280px}
+.bloco-txt{padding:28px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.bloco h3{font-size:26px}
+.bloco p{color:var(--suave)}
+.bloco .btn{align-self:flex-start;margin-top:8px}
+
+/* sobre */
+.sobre .wrap{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:center}
+.sobre img{border-radius:50%;aspect-ratio:1;object-fit:cover;width:100%}
+.sobre p{font-size:19px;color:var(--suave);max-width:560px;margin-top:12px}
+.citacao{margin-top:22px;padding-left:16px;border-left:3px solid var(--rosa);font-family:var(--serif);font-size:19px}
+.citacao small{display:block;font-family:var(--sans);font-size:13px;color:var(--suave);margin-top:4px}
+
+/* contacto */
+.contacto{background:var(--texto);color:#fff}
+.contacto h2{color:#fff}
+.contacto .kicker{color:var(--rosa-claro)}
+.contactos{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.contactos a,.contactos div{background:rgba(255,255,255,.07);border-radius:var(--raio);padding:20px;display:flex;flex-direction:column;gap:4px}
+.contactos a:hover{background:rgba(255,255,255,.14)}
+.contactos a,.contactos div{overflow-wrap:anywhere}
+.contactos b{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-claro)}
+footer{background:#2F2927;color:#BDB3AF;font-size:13px;padding:22px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+
+/* whatsapp flutuante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.wa svg{width:30px;height:30px;fill:#fff}
+
+/* modal + gaveta */
+.veu{position:fixed;inset:0;background:rgba(40,32,30,.45);z-index:50;display:none}
+.veu.on{display:block}
+.modal{position:fixed;z-index:60;inset:0;display:none;place-items:center;padding:20px}
+.modal.on{display:grid}
+.modal-caixa{background:var(--branco);border-radius:20px;max-width:880px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}
+.modal-fotos{background:var(--cinza)}
+.modal-fotos .grande{aspect-ratio:3/4;width:100%;object-fit:cover}
+.miniaturas{display:flex;gap:8px;padding:10px}
+.miniaturas img{width:64px;height:80px;object-fit:cover;border-radius:8px;cursor:pointer;opacity:.6;border:2px solid transparent}
+.miniaturas img.on{opacity:1;border-color:var(--rosa)}
+.modal-txt{padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.modal-txt h3{font-size:32px}
+.modal-txt .preco{font-size:24px}
+.modal-txt p{color:var(--suave)}
+.campo label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.opcoes{display:flex;gap:8px;flex-wrap:wrap}
+.opcao{padding:8px 14px;border-radius:10px;border:1.5px solid var(--cinza-linha);font-size:14px;font-weight:600}
+.opcao.on{border-color:var(--rosa);background:var(--rosa-claro)}
+.fechar{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:var(--branco);font-size:20px;line-height:1;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.nota{font-size:13px;color:var(--suave)}
+
+.gaveta{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--branco);z-index:60;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
+.gaveta.on{transform:none}
+.gaveta-topo{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--cinza-linha)}
+.gaveta-topo h3{font-size:24px}
+.itens{flex:1;overflow:auto;padding:8px 22px}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--cinza)}
+.item img{width:64px;height:80px;object-fit:cover;border-radius:8px}
+.item b{display:block}
+.item small{color:var(--suave)}
+.qtd{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qtd button{width:26px;height:26px;border-radius:50%;background:var(--cinza);font-weight:700}
+.remover{font-size:12px;color:var(--suave);text-decoration:underline}
+.vazio{text-align:center;color:var(--suave);padding:60px 0}
+.gaveta-fim{padding:20px 22px;border-top:1px solid var(--cinza-linha);background:var(--bege);display:grid;gap:8px}
+.soma{display:flex;justify-content:space-between}
+.soma.total{font-weight:700;font-size:18px;padding-top:6px;border-top:1px solid var(--bege-forte)}
+.gaveta-fim .btn{width:100%;margin-top:6px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--texto);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;z-index:70;display:none}
+.toast.on{display:block}
+
+/* responsivo */
+@media (max-width:1000px){
+  .grelha{grid-template-columns:repeat(3,1fr)}
+  .planos{grid-template-columns:repeat(2,1fr)}
+  .duo{grid-template-columns:1fr}
+  .contactos{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:var(--branco);flex-direction:column;gap:0;padding:8px 20px 16px;border-bottom:1px solid var(--cinza-linha)}
+  .menu.on{display:flex}
+  .menu a{padding:12px 0;border-bottom:1px solid var(--cinza)}
+  .burger{display:block;font-size:26px;margin-left:auto}
+  .carrinho-btn .txt{display:none}
+  .nav{gap:14px}
+  .logo img{height:42px}
+  .hero .wrap,.manuais .wrap,.sobre .wrap{grid-template-columns:1fr}
+  .hero-img{justify-self:stretch;max-width:none;aspect-ratio:4/3}
+  .selos{grid-template-columns:repeat(2,1fr)}
+  .grelha{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .card h3{font-size:16px}
+  .card-info{flex-direction:column;gap:0}
+  .planos,.linhas,.contactos{grid-template-columns:1fr}
+  .bloco{grid-template-columns:1fr}
+  .bloco img{min-height:200px;max-height:240px}
+  .sobre img{max-width:200px}
+  .modal{padding:0;place-items:end}
+  .modal-caixa{grid-template-columns:1fr;border-radius:20px 20px 0 0;max-height:94vh}
+  .modal-fotos .grande{aspect-ratio:1}
+  .sec{padding:52px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="aviso">Versão de demonstração · Manuais de Iniciação a 24,90 € com novelo oferecido, até 31 de dezembro · <a href="#manuais">Ver</a></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#topo" class="logo"><img src="img/logo-crop.png" alt="SimplesAssim Croché"></a>
+    <nav class="menu" id="menu">
+      <a href="#loja">Loja</a>
+      <a href="#manuais">Manuais</a>
+      <a href="#aulas">Aulas</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+    <button class="carrinho-btn" id="abrirCarrinho" aria-label="Abrir carrinho">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="txt">Carrinho</span><span class="contador" id="contador">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="topo">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Nova coleção · Outono/Inverno 2026</div>
+      <h1>Feito à mão,<br>ponto por ponto.</h1>
+      <p>Croché e tricô de autor, criados no atelier em Rio Tinto, Porto.</p>
+      <div class="hero-btns">
+        <a href="#loja" class="btn btn-rosa">Ver loja</a>
+        <a href="#aulas" class="btn btn-linha">Aulas</a>
+      </div>
+    </div>
+    <div class="hero-img"><img src="img/ainda-capa.jpg" alt="Casaco Boreal da coleção AINDA"></div>
+  </div>
+</section>
+
+<div class="selos">
+  <div><span>✿</span>100% feito à mão</div>
+  <div><span>✿</span>Feito em Portugal</div>
+  <div><span>✿</span>Envio 6 €</div>
+  <div><span>✿</span>MB Way ou transferência</div>
+</div>
+
+<section class="sec" id="loja">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Loja</div><h2>As peças</h2></div>
+      <div class="filtros" id="filtros"></div>
+    </div>
+    <div class="grelha" id="grelha"></div>
+  </div>
+</section>
+
+<section class="sec manuais" id="manuais">
+  <div class="wrap">
+    <img src="img/manuais.jpg" alt="Manuais de Iniciação ao Croché e ao Tricô SimplesAssim">
+    <div>
+      <div class="kicker">Novidade de Natal</div>
+      <h2>Manuais de Iniciação</h2>
+      <ul>
+        <li>Croché ou tricô, do zero</li>
+        <li>24 páginas, passo a passo com imagens</li>
+        <li>Um novelo oferecido até 31 de dezembro</li>
+      </ul>
+      <div style="margin-bottom:20px"><span class="preco-grande">24,90 €</span><span class="riscado">29 €</span></div>
+      <div class="botoes">
+        <button class="btn btn-rosa" data-add="manual-croche">+ Manual de Croché</button>
+        <button class="btn btn-rosa" data-add="manual-trico">+ Manual de Tricô</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec aulas" id="aulas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Aulas no atelier</div><h2>Aprender connosco</h2></div>
+      <p class="nota">Turmas pequenas · Iniciantes e avançados · Rio Tinto, Porto</p>
+    </div>
+    <div class="planos" id="planos"></div>
+
+    <div class="horarios">
+      <h3>Horários de croché</h3>
+      <div class="linhas">
+        <div class="linha">Segunda · 14h–17h <span class="vaga">Com vagas</span></div>
+        <div class="linha">Terça · 14h–17h <span class="vaga">Com vagas</span></div>
+        <div class="linha">Quinta · 10h–13h <span class="vaga">Com vagas</span></div>
+        <div class="linha">Sexta · 14h30–17h30 <span class="vaga esgot">Esgotado</span></div>
+        <div class="linha">Sexta · 17h–20h <span class="vaga">Com vagas</span></div>
+        <div class="linha">Sábado · 10h–13h <span class="vaga">Com vagas</span></div>
+        <div class="linha">Sábado · 14h30–17h30 <span class="vaga ultima">Última vaga</span></div>
+        <div class="linha">Tricô · Quinta · 14h–17h <span class="vaga">Abre em janeiro</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="workshops">
+  <div class="wrap">
+    <div class="sec-head"><div><div class="kicker">Experimentar</div><h2>Workshops e serviços</h2></div></div>
+    <div class="duo">
+      <div class="bloco">
+        <img src="img/workshop.jpg" alt="Grupo num workshop de croché">
+        <div class="bloco-txt">
+          <h3>Workshops</h3>
+          <p>3 horas · material incluído · levas a tua peça. Também para grupos e empresas.</p>
+          <a class="btn btn-rosa btn-sm" data-wa="Olá Alexandra, queria marcar um workshop.">Marcar workshop</a>
+        </div>
+      </div>
+      <div class="bloco">
+        <img src="img/bordado-maquina.jpg" alt="Bordado personalizado à máquina com iniciais">
+        <div class="bloco-txt">
+          <h3>Bordado personalizado</h3>
+          <p>Um nome, uma data, um logótipo. Para particulares e marcas.</p>
+          <a class="btn btn-rosa btn-sm" data-wa="Olá Alexandra, queria um orçamento para bordado personalizado.">Pedir orçamento</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sobre" style="background:var(--bege)">
+  <div class="wrap">
+    <img src="img/alexandra.jpg" alt="Alexandra no atelier SimplesAssim">
+    <div>
+      <div class="kicker">O atelier</div>
+      <h2>Olá, sou a Alexandra.</h2>
+      <p>Faço peças únicas à mão e ensino croché há mais de 7 anos. Centenas de alunas já passaram pelo atelier.</p>
+      <div class="citacao">“É mesmo uma obra de arte… a senhora faz magia.”<small>Cliente · casaco por encomenda</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec contacto" id="contacto">
+  <div class="wrap">
+    <div class="kicker">Contacto</div>
+    <h2>Fala connosco. Respondemos em 24h.</h2>
+    <div class="contactos">
+      <a data-wa="Olá Alexandra, vim do site e queria informações."><b>WhatsApp</b>914 632 830</a>
+      <a href="mailto:simplesassimbyalexandra@gmail.com"><b>Email</b>simplesassimbyalexandra@gmail.com</a>
+      <a href="https://www.instagram.com/simplesassim_croche/" target="_blank" rel="noopener"><b>Instagram</b>@simplesassim_croche</a>
+      <div><b>Atelier</b>Rio Tinto, Porto<br>Segunda a sábado</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 SimplesAssim Croché</span>
+    <nav>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos e Condições</a>
+      <a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="wa" data-wa="Olá Alexandra, vim do site e queria informações." aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+</a>
+
+<!-- detalhe da peça -->
+<div class="veu" id="veu"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-caixa">
+    <button class="fechar" data-fechar aria-label="Fechar">×</button>
+    <div class="modal-fotos">
+      <img class="grande" id="mFoto" alt="">
+      <div class="miniaturas" id="mMinis"></div>
+    </div>
+    <div class="modal-txt">
+      <div class="kicker" id="mCol"></div>
+      <h3 id="mNome"></h3>
+      <div class="preco" id="mPreco"></div>
+      <p id="mDesc"></p>
+      <div class="campo" id="mVersoes"></div>
+      <div class="campo" id="mTamanhos"></div>
+      <button class="btn btn-rosa" id="mAdd">Adicionar ao carrinho</button>
+      <p class="nota" id="mNota"></p>
+    </div>
+  </div>
+</div>
+
+<!-- carrinho -->
+<aside class="gaveta" id="gaveta" aria-label="Carrinho">
+  <div class="gaveta-topo"><h3>O teu carrinho</h3><button class="fechar" style="position:static" data-fechar aria-label="Fechar">×</button></div>
+  <div class="itens" id="itens"></div>
+  <div class="gaveta-fim" id="fim">
+    <div class="soma"><span>Subtotal</span><span id="subtotal">0 €</span></div>
+    <div class="soma"><span>Envio</span><span>6,00 €</span></div>
+    <div class="soma total"><span>Total</span><span id="total">0 €</span></div>
+    <a class="btn btn-rosa" id="finalizar" target="_blank" rel="noopener">Finalizar encomenda por WhatsApp</a>
+    <p class="nota">Pagamento por MB Way ou transferência. Peças por encomenda: 50% no pedido, 50% na entrega.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = "351914632830";
+const TAM = ["XS","S","M","L","XL","Por medida"];
+
+const PRODUTOS = [
+  // Coleção AINDA
+  {id:"aura",nome:"Casaco Aura",cat:"Casacos",col:"Coleção AINDA · Tricô",preco:195,fotos:["aura","aura-2"],estado:"Por encomenda",desc:"Fio matizado em cima, cor lisa em baixo. Tricô feito à mão."},
+  {id:"boreal",nome:"Casaco Boreal",cat:"Casacos",col:"Coleção AINDA · Croché",preco:220,fotos:["boreal","boreal-2"],estado:"Por encomenda",desc:"Tons de azul, verde e violeta num fio muito macio. Cada um é único."},
+  {id:"lume",nome:"Casaco Lume",cat:"Casacos",col:"Coleção AINDA · Croché",preco:255,fotos:["lume","lume-2"],estado:"Disponível",desc:"Granny square em lã e alpaca, mangas amplas e cinto."},
+  {id:"amora",nome:"Casaco Amora",cat:"Casacos",col:"Coleção AINDA · Croché",preco:220,fotos:["amora","amora-2"],estado:"Por encomenda",desc:"Bordô em algodão, lã e alpaca. Gola subida e acabamento ondulado."},
+  {id:"aurea",nome:"Capa Áurea",cat:"Capas e ponchos",col:"Coleção AINDA · Croché",preco:135,fotos:["aurea","aurea-2"],estado:"Por encomenda",desc:"Capa em meia-lua, azul-marinho, rosa, cinza e cru."},
+  {id:"elo",nome:"Capa Elo",cat:"Capas e ponchos",col:"Coleção AINDA · Croché",preco:145,fotos:["elo","elo-2"],estado:"Disponível",desc:"Tranças duplas nas laterais e riscas em relevo."},
+  {id:"rubi",nome:"Capa Rubi",cat:"Capas e ponchos",col:"Coleção AINDA · Croché",preco:135,fotos:["rubi","rubi-2"],estado:"Por encomenda",desc:"Cor intensa, leve e versátil. Também noutras cores."},
+  {id:"matiz",nome:"Poncho Matiz",cat:"Capas e ponchos",col:"Coleção AINDA · Croché",preco:175,fotos:["matiz","matiz-2"],estado:"Por encomenda",desc:"Motivos geométricos, gola em relevo e borla."},
+  // Coleção Sem Pressa
+  {id:"aurora",nome:"Vestido Aurora",cat:"Vestidos",col:"Coleção Sem Pressa",preco:320,fotos:["aurora"],estado:"Por encomenda",desc:"Algodão bordeaux com decote em V."},
+  {id:"serena",nome:"Vestido Serena",cat:"Vestidos",col:"Coleção Sem Pressa",preco:190,versoes:[["Base",190],["Personalizado",220]],fotos:["serena"],estado:"Por encomenda",desc:"Midi cru em ponto leque, saia rodada."},
+  {id:"alma",nome:"Vestido Alma",cat:"Vestidos",col:"Coleção Sem Pressa",preco:400,versoes:[["Base",400],["Personalizado",450]],fotos:["alma"],estado:"Por encomenda",desc:"Algodão cru em ponto leque."},
+  {id:"calma",nome:"Vestido Calma",cat:"Vestidos",col:"Coleção Sem Pressa",preco:195,versoes:[["Base",195],["Personalizado",225]],fotos:["calma"],estado:"Por encomenda",desc:"Algodão verde-mata em ponto folha."},
+  {id:"ritmo",nome:"Casaco Ritmo",cat:"Casacos",col:"Coleção Sem Pressa",preco:350,fotos:["ritmo"],estado:"Por encomenda",desc:"Granny squares em sálvia, lilás e castanho."},
+  {id:"sol",nome:"Casaco Sol",cat:"Casacos",col:"Coleção Sem Pressa",preco:150,versoes:[["Base",150],["Personalizado",170]],fotos:["sol"],estado:"Por encomenda",desc:"Verde-musgo com aplicações."},
+  {id:"poente",nome:"Top Poente",cat:"Tops e conjuntos",col:"Coleção Sem Pressa",preco:135,versoes:[["Base",135],["Personalizado",150]],fotos:["poente"],estado:"Por encomenda",desc:"Top em renda, tons de outono."},
+  {id:"horizonte",nome:"Top Horizonte",cat:"Tops e conjuntos",col:"Coleção Sem Pressa",preco:110,versoes:[["Base",110],["Personalizado",140]],fotos:["horizonte"],estado:"Por encomenda",desc:"Castanho com renda cru."},
+  {id:"bruma",nome:"Camisola Bruma",cat:"Tops e conjuntos",col:"Coleção Sem Pressa",preco:175,versoes:[["Base",175],["Personalizado",195]],fotos:["bruma"],estado:"Por encomenda",desc:"Azul-noite com detalhe rosa."},
+  {id:"brisa",nome:"Conjunto Brisa",cat:"Tops e conjuntos",col:"Coleção Sem Pressa",preco:340,versoes:[["Base",340],["Personalizado",380],["Premium",420]],fotos:["brisa"],estado:"Por encomenda",desc:"Top e calças em algodão cru."},
+  {id:"essencia",nome:"Conjunto Essência",cat:"Tops e conjuntos",col:"Coleção Sem Pressa",preco:150,fotos:["essencia"],estado:"Por encomenda",desc:"Top e calções em ponto trança."},
+  // Manuais
+  {id:"manual-croche",nome:"Manual de Croché",cat:"Manuais",col:"Manual de Iniciação",preco:24.90,fotos:["manuais","manual-croche"],contain:true,estado:"Novelo oferecido",semTam:true,desc:"24 páginas passo a passo, do zero ao primeiro projeto."},
+  {id:"manual-trico",nome:"Manual de Tricô",cat:"Manuais",col:"Manual de Iniciação",preco:24.90,fotos:["manuais","manual-trico"],contain:true,estado:"Novelo oferecido",semTam:true,desc:"24 páginas passo a passo: montar malhas, liga e meia, remates."},
+];
+
+const AULAS = [
+  {nome:"Croché · Pack 4 aulas",val:"60 €",quando:"Marcas quando te dá jeito.",foto:"aulas"},
+  {nome:"Croché · Mensalidade",val:"50 € / mês",quando:"Mesmo dia e hora todas as semanas.",foto:"workshop"},
+  {nome:"Iniciação à Costura",val:"100 € · 4 aulas",quando:"Sábados · 10h–13h",foto:"costura"},
+  {nome:"Bordado",val:"50 € · 4 aulas",quando:"Quintas · 14h–17h",foto:"bordado"},
+  {nome:"Modelagem e Costura Criativa",val:"130 € / 100 € · 4 aulas",quando:"Quartas · 10h–12h30",foto:"modelagem"},
+  {nome:"Tricô · Iniciação",val:"Pré-inscrição",quando:"Abre em janeiro · Quintas 14h–17h",foto:"aura"},
+];
+
+const eur = v => v.toLocaleString("pt-PT",{minimumFractionDigits: v%1?2:0, maximumFractionDigits:2}) + " €";
+const img = n => `img/${n}.jpg`;
+const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const $ = s => document.querySelector(s);
+
+/* ligações WhatsApp */
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+
+/* filtros + grelha */
+const cats = ["Tudo", ...new Set(PRODUTOS.map(p=>p.cat))];
+let filtro = "Tudo";
+function desenharFiltros(){
+  $("#filtros").innerHTML = cats.map(c=>`<button class="filtro ${c===filtro?"on":""}" data-cat="${c}">${c}</button>`).join("");
+}
+function desenharGrelha(){
+  const lista = PRODUTOS.filter(p=>filtro==="Tudo"||p.cat===filtro);
+  $("#grelha").innerHTML = lista.map(p=>`
+    <article class="card">
+      <div class="card-img ${p.contain?"contain":""}" data-ver="${p.id}">
+        <span class="etiqueta ${p.estado!=="Por encomenda"?"disp":""}">${p.estado}</span>
+        <img src="${img(p.fotos[0])}" alt="${p.nome}" loading="lazy">
+        ${p.fotos[1]?`<img class="alt" src="${img(p.fotos[1])}" alt="" loading="lazy">`:""}
+      </div>
+      <div class="card-info"><h3>${p.nome}</h3><span class="preco">${p.versoes?"desde ":""}${eur(p.preco)}</span></div>
+      <small>${p.col}</small>
+      <button class="btn btn-linha btn-sm" data-ver="${p.id}">Ver e comprar</button>
+    </article>`).join("");
+}
+$("#filtros").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;filtro=b.dataset.cat;desenharFiltros();desenharGrelha()});
+$("#grelha").addEventListener("click",e=>{const b=e.target.closest("[data-ver]");if(b)abrirPeca(b.dataset.ver)});
+
+/* aulas */
+$("#planos").innerHTML = AULAS.map(a=>`
+  <div class="plano">
+    <img src="${img(a.foto)}" alt="${a.nome}" loading="lazy">
+    <div class="plano-corpo">
+      <h3>${a.nome}</h3><div class="val">${a.val}</div><div class="quando">${a.quando}</div>
+      <a class="btn btn-rosa btn-sm" href="${waLink(`Olá Alexandra, queria reservar: ${a.nome}.`)}" target="_blank" rel="noopener">Reservar lugar</a>
+    </div>
+  </div>`).join("");
+
+/* modal da peça */
+let atual=null, escolha={};
+function abrirPeca(id){
+  const p = PRODUTOS.find(x=>x.id===id); atual=p;
+  escolha = {versao: p.versoes?p.versoes[0][0]:null, tam: p.semTam?null:"M"};
+  $("#mCol").textContent=p.col; $("#mNome").textContent=p.nome; $("#mDesc").textContent=p.desc;
+  $("#mFoto").src=img(p.fotos[0]); $("#mFoto").alt=p.nome; $("#mFoto").style.objectFit=p.contain?"contain":"cover";
+  $("#mMinis").innerHTML = p.fotos.length>1 ? p.fotos.map((f,i)=>`<img src="${img(f)}" data-f="${f}" class="${i?"":"on"}" alt="">`).join("") : "";
+  $("#mVersoes").innerHTML = p.versoes ? `<label>Versão</label><div class="opcoes">${p.versoes.map(([n,v])=>`<button class="opcao ${n===escolha.versao?"on":""}" data-v="${n}">${n} · ${eur(v)}</button>`).join("")}</div>`:"";
+  $("#mTamanhos").innerHTML = p.semTam ? "" : `<label>Tamanho</label><div class="opcoes">${TAM.map(t=>`<button class="opcao ${t===escolha.tam?"on":""}" data-t="${t}">${t}</button>`).join("")}</div>`;
+  $("#mNota").textContent = p.estado==="Disponível" ? "Peça pronta a enviar." : p.estado==="Por encomenda" ? "Feito para ti. Prazo combinado após o pedido." : "Oferta válida até 31 de dezembro.";
+  atualizarPreco();
+  abrir("#modal");
+}
+function precoAtual(p=atual,v=escolha.versao){return p.versoes? p.versoes.find(x=>x[0]===v)[1] : p.preco}
+function atualizarPreco(){$("#mPreco").textContent=eur(precoAtual())}
+$("#mMinis").addEventListener("click",e=>{const f=e.target.dataset.f;if(!f)return;$("#mFoto").src=img(f);[...$("#mMinis").children].forEach(i=>i.classList.toggle("on",i===e.target))});
+$("#mVersoes").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;escolha.versao=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b));atualizarPreco()});
+$("#mTamanhos").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;escolha.tam=b.dataset.t;[...b.parentNode.children].forEach(x=>x.classList.toggle("on",x===b))});
+$("#mAdd").addEventListener("click",()=>{adicionar(atual.id,escolha.versao,escolha.tam);fecharTudo();abrir("#gaveta")});
+document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>{adicionar(b.dataset.add,null,null);toast("Adicionado ao carrinho")}));
+
+/* carrinho */
+let carrinho = []; try{carrinho = JSON.parse(localStorage.getItem("sa-carrinho")||"[]")}catch(e){}
+const chave = (id,v,t)=>[id,v,t].join("|");
+function adicionar(id,versao,tam){
+  const k=chave(id,versao,tam); const it=carrinho.find(i=>i.k===k);
+  it? it.q++ : carrinho.push({k,id,versao,tam,q:1});
+  guardar();
+}
+function guardar(){try{localStorage.setItem("sa-carrinho",JSON.stringify(carrinho))}catch(e){}desenharCarrinho()}
+function desenharCarrinho(){
+  const n = carrinho.reduce((s,i)=>s+i.q,0);
+  $("#contador").textContent=n;
+  if(!n){$("#itens").innerHTML=`<div class="vazio">O carrinho está vazio.<br><br><a class="btn btn-linha btn-sm" href="#loja" data-fechar>Ver loja</a></div>`;$("#fim").style.display="none";return}
+  $("#fim").style.display="";
+  let sub=0;
+  $("#itens").innerHTML = carrinho.map((i,idx)=>{
+    const p=PRODUTOS.find(x=>x.id===i.id); const v=precoAtual(p,i.versao); sub+=v*i.q;
+    const det=[i.versao,i.tam&&`Tam. ${i.tam}`].filter(Boolean).join(" · ");
+    return `<div class="item"><img src="${img(p.fotos[0])}" alt="">
+      <div><b>${p.nome}</b><small>${det||p.col}</small>
+        <div class="qtd"><button data-menos="${idx}" aria-label="Menos">−</button>${i.q}<button data-mais="${idx}" aria-label="Mais">+</button></div></div>
+      <div style="text-align:right"><b>${eur(v*i.q)}</b><button class="remover" data-rem="${idx}">Remover</button></div></div>`;
+  }).join("");
+  $("#subtotal").textContent=eur(sub); $("#total").textContent=eur(sub+6);
+  $("#finalizar").href=waLink(mensagemEncomenda());
+}
+$("#itens").addEventListener("click",e=>{
+  const t=e.target; let i;
+  if((i=t.dataset.mais)!==undefined){carrinho[i].q++;guardar()}
+  else if((i=t.dataset.menos)!==undefined){carrinho[i].q--; if(!carrinho[i].q)carrinho.splice(i,1);guardar()}
+  else if((i=t.dataset.rem)!==undefined){carrinho.splice(i,1);guardar()}
+});
+function mensagemEncomenda(){
+  let sub=0;
+  const linhas=carrinho.map(i=>{const p=PRODUTOS.find(x=>x.id===i.id);const v=precoAtual(p,i.versao);sub+=v*i.q;
+    return `• ${i.q}× ${p.nome}${i.versao?` (${i.versao})`:""}${i.tam?` · Tam. ${i.tam}`:""} — ${eur(v*i.q)}`});
+  return `Olá Alexandra! Queria encomendar:\n${linhas.join("\n")}\n\nSubtotal: ${eur(sub)}\nEnvio: 6 €\nTotal: ${eur(sub+6)}`;
+}
+
+/* abrir / fechar */
+function abrir(s){$(s).classList.add("on");$("#veu").classList.add("on");document.body.style.overflow="hidden"}
+function fecharTudo(){["#modal","#gaveta","#veu"].forEach(s=>$(s).classList.remove("on"));document.body.style.overflow=""}
+$("#abrirCarrinho").addEventListener("click",()=>abrir("#gaveta"));
+$("#veu").addEventListener("click",fecharTudo);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")fecharTudo()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-fechar]"))fecharTudo()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharTudo()});
+$("#burger").addEventListener("click",()=>$("#menu").classList.toggle("on"));
+$("#menu").addEventListener("click",e=>{if(e.target.tagName==="A")$("#menu").classList.remove("on")});
+
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),1800)}
+
+desenharFiltros(); desenharGrelha(); desenharCarrinho();
+</script>
+</body>
+</html>
